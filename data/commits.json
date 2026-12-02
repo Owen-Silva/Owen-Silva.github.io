@@ -1,51 +1,52 @@
 {
   "_source": {
-    "generated": "2026-10-26",
-    "cutoff": "author date before 2026-10-26T00:00:00-07:00 (through 25 October 2026, Owen's local time)",
+    "generated": "2026-12-02",
+    "cutoff": "author date before 2026-12-02T12:01:00-08:00 (through 2 December 2026, 12:01, Owen's local time)",
     "timezone": "UTC (author date)",
     "commands": [
-      "git -C <repo> rev-list --count --before=2026-10-26T00:00:00-07:00 <branch>",
-      "TZ=UTC git -C <repo> log <branch> --before=2026-10-26T00:00:00-07:00 --format='%ad' --date=format-local:'%Y-%m-%d|%G-W%V|%Y-%m-%dT%H:%M:%SZ'",
-      "git -C <repo> log <branch> --before=2026-10-26T00:00:00-07:00 --format='%ad' --date=short | sort -u | wc -l   (local-time day count, for cross-reference)",
-      "workspace/1026/count-commits.js in the working repo does all of the above in one pass (read-only git, no fetch, no checkout); run with the 12 Oct cutoff it reproduces the 12 Oct atlas, portal and Quartz blocks field for field (workspace/1026/project-block.js check)."
+      "git -C <repo> rev-list --count --before=2026-12-02T12:01:00-08:00 <branch>",
+      "TZ=UTC git -C <repo> log <branch> --before=2026-12-02T12:01:00-08:00 --format='%ad' --date=format-local:'%Y-%m-%d|%G-W%V|%Y-%m-%dT%H:%M:%SZ'",
+      "git -C <repo> log <branch> --before=2026-12-02T12:01:00-08:00 --format='%ad' --date=short | sort -u | wc -l   (local-time day count, for cross-reference)",
+      "tools/refresh/gather.js (section commits) in the working repo does all of the above in one pass (read-only git, no fetch, no checkout), from the previous commits.json; its method check, run with the 26 Oct cutoff, reproduces the 26 Oct atlas, portal and Quartz blocks and all_repos rows except where a commit made before the cutoff reached the measured branch later (workspace/1026/count-commits.js was the one-off script it generalises)."
     ],
     "notes": [
       "All buckets use the AUTHOR date converted to UTC. Owen commits from UTC-07:00, so a late-evening local commit lands on the next UTC day (a commit at 22:41 local is bucketed on the next UTC day). The local-time span and day count are carried alongside in each project's \"local_time\" block because the site copy quotes local dates.",
-      "Atlas is measured on `origin/master`, the production branch, as it stands in the local clone without a fetch: a94f97f4, last commit 14 Oct 2026, 2,738 commits. On 12 Oct origin/master was c0515922 (2,720). Run today with the 12 Oct cutoff, origin/master gives 2,724, because 4 commits from the `next` branch, committed before 12 Oct, reached production afterwards; the series moves to the current ref. The 16 commits on `next` that are not on origin/master are not counted. Local `main` (9 Sep) and local `master` (21 Aug) are stale and were NOT used.",
+      "Atlas is measured on `origin/master`, the production branch, as it stands in the local clone without a fetch: 4982336b, last commit 31 Oct 2026, 2,740 commits. On 12 Oct origin/master was c0515922 (2,720). Run today with the 12 Oct cutoff, origin/master gives 2,724, because 4 commits from the `next` branch, committed before 12 Oct, reached production afterwards; the series moves to the current ref. The 16 commits on `next` that are not on origin/master are not counted. Local `main` (9 Sep) and local `master` (21 Aug) are stale and were NOT used.",
       "Quartz, Mantle, Helm and six smaller repos went public between 20 and 23 Oct. Each public history is a re-rooted copy (a filtered rewrite with new hashes and the same author times, or a single squashed commit), and each local branch was reset to it, so a plain rev-list of local master no longer measures the work: Quartz's local master gives 244 for the 12 Oct cutoff where the real history had 246. For these repos the count is the pre-switch line on the private-archive remote (read-only; per the reflog it contains the commit local master pointed at just before its reset) plus every commit on the public branch that is not a copy of one on that line. A public commit is a copy when its author time matches a commit on the private line, one for one (the rewrite kept author times but changed some subjects), or when its tree equals a private commit's tree (a squash). With the 12 Oct cutoff this reproduces 246 for Quartz, 202 for Mantle and 53 for Helm. Helm's private line is private-archive/wk/opensource-prep, which holds its pre-switch master (0f53c26, 16 Oct) and the 22 open-source prep commits that the public squash 2e0668a copies.",
       "The browser is named Quartz; its id stays `browser`.",
       "ISO week keys are %G-W%V (ISO-8601 week-numbering year and week), cross-checked against an independent ISO-week computation for every commit.",
-      "all_repos is an extra block (added 2026-10-12) that the site's existing code ignores: commit totals for every repo of Owen's own work on this machine, same cutoff."
+      "all_repos is an extra block (added 2026-10-12) that the site's existing code ignores: commit totals for every repo of Owen's own work on this machine, same cutoff.",
+      "From the weekly refresh (tools/refresh/gather.js, November 2026) a published line is the local branch together with its origin remote-tracking branch, read as they stand without a fetch: Mantle ships from a separate worktree branch pushed to origin/master, and Helm's origin/master runs ahead of its local master. Quartz, Mantle and Helm moved to the GitHub organisation atlas-studio-software around 29-31 Oct; their local remotes still name the old URLs, which GitHub redirects, so the method is unchanged."
     ],
-    "previous": "Measured 12 Oct 2026 through 11 Oct: Atlas 2,720 + portal 210 + Quartz 246 = 3,176; all repos 3,750 across 31."
+    "previous": "Measured 20 November 2026 through 20 November 2026: Atlas 2,740 + portal 211 + Quartz 807 = 3,758; all repos 5,149 across 35. Earlier: Measured 26 October 2026 through 25 October 2026: Atlas 2,738 + portal 210 + Quartz 664 = 3,612; all repos 4,735 across 35. Earlier: Measured 12 Oct 2026 through 11 Oct: Atlas 2,720 + portal 210 + Quartz 246 = 3,176; all repos 3,750 across 31."
   },
   "totals": {
-    "total_commits": 3612,
+    "total_commits": 3984,
     "projects": 3,
-    "distinct_commit_days_utc_sum": 174,
-    "distinct_commit_days_local_sum": 175,
+    "distinct_commit_days_utc_sum": 197,
+    "distinct_commit_days_local_sum": 199,
     "earliest_commit_utc": "2026-04-01T23:22:36Z",
-    "latest_commit_utc": "2026-10-24T02:42:40Z"
+    "latest_commit_utc": "2026-12-02T11:52:46Z"
   },
   "projects": {
     "atlas": {
       "name": "Atlas",
       "repo_path": "~/Downloads/Atlas",
       "branch": "origin/master",
-      "total_commits": 2738,
+      "total_commits": 2740,
       "first_commit_utc": "2026-04-01T23:22:36Z",
-      "last_commit_utc": "2026-10-14T19:10:15Z",
+      "last_commit_utc": "2026-11-01T03:19:23Z",
       "first_commit_day_utc": "2026-04-01",
-      "last_commit_day_utc": "2026-10-14",
-      "calendar_span_days_utc": 197,
-      "distinct_commit_days_utc": 114,
-      "distinct_commit_weeks_utc": 25,
+      "last_commit_day_utc": "2026-11-01",
+      "calendar_span_days_utc": 215,
+      "distinct_commit_days_utc": 115,
+      "distinct_commit_weeks_utc": 26,
       "busiest_day_utc": "2026-09-05",
       "busiest_day_commits": 208,
       "median_commits_per_active_day": 11,
       "local_time": {
         "note": "Same commits bucketed in Owen's local zone (UTC-07:00) — these are the dates the site copy quotes.",
-        "distinct_commit_days": 114
+        "distinct_commit_days": 115
       },
       "commits_per_week": {
         "2026-W14": 2,
@@ -72,7 +73,8 @@
         "2026-W37": 63,
         "2026-W40": 82,
         "2026-W41": 3,
-        "2026-W42": 14
+        "2026-W42": 14,
+        "2026-W44": 2
       },
       "commits_per_day": {
         "2026-04-01": 1,
@@ -188,27 +190,28 @@
         "2026-10-03": 8,
         "2026-10-04": 29,
         "2026-10-05": 3,
-        "2026-10-14": 14
+        "2026-10-14": 14,
+        "2026-11-01": 2
       }
     },
     "portal": {
       "name": "TVHA portal",
       "repo_path": "~/Downloads/Academy Website",
       "branch": "master",
-      "total_commits": 210,
+      "total_commits": 213,
       "first_commit_utc": "2026-07-17T06:27:02Z",
-      "last_commit_utc": "2026-10-09T04:24:40Z",
+      "last_commit_utc": "2026-11-30T02:23:14Z",
       "first_commit_day_utc": "2026-07-17",
-      "last_commit_day_utc": "2026-10-09",
-      "calendar_span_days_utc": 85,
-      "distinct_commit_days_utc": 36,
-      "distinct_commit_weeks_utc": 12,
+      "last_commit_day_utc": "2026-11-30",
+      "calendar_span_days_utc": 137,
+      "distinct_commit_days_utc": 38,
+      "distinct_commit_weeks_utc": 14,
       "busiest_day_utc": "2026-07-17",
       "busiest_day_commits": 42,
       "median_commits_per_active_day": 3,
       "local_time": {
-        "note": "Same commits bucketed in Owen's local zone (UTC-07:00) — these are the dates the site copy quotes.",
-        "distinct_commit_days": 37
+        "note": "Same commits bucketed in Owen's local zone (UTC-07:00, UTC-08:00 from 1 Nov) — these are the dates the site copy quotes.",
+        "distinct_commit_days": 39
       },
       "commits_per_week": {
         "2026-W29": 51,
@@ -222,7 +225,9 @@
         "2026-W38": 2,
         "2026-W39": 4,
         "2026-W40": 13,
-        "2026-W41": 4
+        "2026-W41": 4,
+        "2026-W46": 1,
+        "2026-W49": 2
       },
       "commits_per_day": {
         "2026-07-17": 42,
@@ -260,27 +265,29 @@
         "2026-09-28": 2,
         "2026-10-01": 11,
         "2026-10-08": 2,
-        "2026-10-09": 2
+        "2026-10-09": 2,
+        "2026-11-09": 1,
+        "2026-11-30": 2
       }
     },
     "browser": {
       "name": "Quartz",
       "repo_path": "~/browser",
       "branch": "master",
-      "total_commits": 664,
+      "total_commits": 1031,
       "first_commit_utc": "2026-09-11T04:26:21Z",
-      "last_commit_utc": "2026-10-24T02:42:40Z",
+      "last_commit_utc": "2026-12-02T11:52:46Z",
       "first_commit_day_utc": "2026-09-11",
-      "last_commit_day_utc": "2026-10-24",
-      "calendar_span_days_utc": 44,
-      "distinct_commit_days_utc": 24,
-      "distinct_commit_weeks_utc": 6,
+      "last_commit_day_utc": "2026-12-02",
+      "calendar_span_days_utc": 83,
+      "distinct_commit_days_utc": 44,
+      "distinct_commit_weeks_utc": 12,
       "busiest_day_utc": "2026-10-18",
       "busiest_day_commits": 142,
       "median_commits_per_active_day": 11.5,
       "local_time": {
-        "note": "Same commits bucketed in Owen's local zone (UTC-07:00) — these are the dates the site copy quotes.",
-        "distinct_commit_days": 24
+        "note": "Same commits bucketed in Owen's local zone (UTC-07:00, UTC-08:00 from 1 Nov) — these are the dates the site copy quotes.",
+        "distinct_commit_days": 45
       },
       "commits_per_week": {
         "2026-W37": 145,
@@ -288,7 +295,13 @@
         "2026-W39": 8,
         "2026-W41": 74,
         "2026-W42": 261,
-        "2026-W43": 158
+        "2026-W43": 158,
+        "2026-W44": 118,
+        "2026-W45": 13,
+        "2026-W46": 6,
+        "2026-W47": 6,
+        "2026-W48": 160,
+        "2026-W49": 64
       },
       "commits_per_day": {
         "2026-09-11": 53,
@@ -314,16 +327,36 @@
         "2026-10-21": 15,
         "2026-10-22": 57,
         "2026-10-23": 34,
-        "2026-10-24": 3
+        "2026-10-24": 3,
+        "2026-10-26": 30,
+        "2026-10-28": 49,
+        "2026-10-29": 31,
+        "2026-10-30": 7,
+        "2026-11-01": 1,
+        "2026-11-06": 9,
+        "2026-11-07": 4,
+        "2026-11-11": 6,
+        "2026-11-17": 1,
+        "2026-11-19": 5,
+        "2026-11-23": 3,
+        "2026-11-24": 18,
+        "2026-11-25": 58,
+        "2026-11-26": 52,
+        "2026-11-27": 18,
+        "2026-11-28": 1,
+        "2026-11-29": 10,
+        "2026-11-30": 14,
+        "2026-12-01": 24,
+        "2026-12-02": 26
       },
-      "count_method": "published 22 Oct: 614 commits on the pre-switch line (private-archive/master) + 50 made on the public master since; its 611 copies of older commits are not counted twice"
+      "count_method": "published 22 Oct: 614 commits on the pre-switch line (private-archive/master) + 417 made on the public master since; its 611 copies of older commits are not counted twice"
     }
   },
   "all_repos": {
-    "note": "Every git repo of Owen's own work on his machine, counted the same way (author date before 2026-10-26T00:00:00-07:00, i.e. through 25 October local). Site code that reads totals/projects ignores this block. A repo with a single commit dated 2026-09-20 (or 14 Oct) is a backup snapshot: that project was built before it had git history and was pushed once as a private backup, so its count of 1 says nothing about its size.",
-    "command": "git -C <repo> rev-list --count --before=2026-10-26T00:00:00-07:00 <branch>; first/last = git log <branch> --before=... --date=short. Repos published 20-23 Oct: the pre-switch private-archive line plus the new public commits (see _source.notes).",
+    "note": "Every git repo of Owen's own work on his machine, counted the same way (author date before 2026-12-02T12:01:00-08:00, i.e. through 2 December, 12:01 local). Site code that reads totals/projects ignores this block. A repo with a single commit dated 2026-09-20 (or 14 Oct) is a backup snapshot: that project was built before it had git history and was pushed once as a private backup, so its count of 1 says nothing about its size.",
+    "command": "git -C <repo> rev-list --count --before=2026-12-02T12:01:00-08:00 <branch>; first/last = git log <branch> --before=... --date=short. Repos published 20-23 Oct: the pre-switch private-archive line plus the new public commits on the local branch and its origin remote-tracking branch on the local branch and its origin remote-tracking branch (see _source.notes).",
     "branch_rule": "Atlas on origin/master (production); every other repo on its checked-out default branch (for the published repos, that branch's pre-switch line on private-archive plus its new public commits).",
-    "grand_total_commits": 4735,
+    "grand_total_commits": 5693,
     "repos_counted": 35,
     "repos": [
       {
@@ -331,10 +364,10 @@
         "name": "Atlas",
         "path": "~/Downloads/Atlas",
         "branch": "origin/master",
-        "commits": 2738,
+        "commits": 2740,
         "first_commit_local": "2026-04-01",
-        "last_commit_local": "2026-10-14",
-        "distinct_commit_days_local": 114,
+        "last_commit_local": "2026-10-31",
+        "distinct_commit_days_local": 115,
         "note": "production branch (origin/master); same ref as projects.atlas"
       },
       {
@@ -342,53 +375,63 @@
         "name": "Quartz",
         "path": "~/browser",
         "branch": "master",
-        "commits": 664,
+        "commits": 1031,
         "first_commit_local": "2026-09-10",
-        "last_commit_local": "2026-10-23",
-        "distinct_commit_days_local": 24,
-        "note": "published 22 Oct: 614 commits on the pre-switch line (private-archive/master) + 50 made on the public master since; its 611 copies of older commits are not counted twice"
+        "last_commit_local": "2026-12-02",
+        "distinct_commit_days_local": 45,
+        "note": "published 22 Oct: 614 commits on the pre-switch line (private-archive/master) + 417 made on the public master since; its 611 copies of older commits are not counted twice"
       },
       {
         "id": "mantle",
         "name": "Mantle",
         "path": "~/mantle",
         "branch": "master",
-        "commits": 567,
+        "commits": 692,
         "first_commit_local": "2026-09-21",
-        "last_commit_local": "2026-10-24",
-        "distinct_commit_days_local": 28,
-        "note": "published 22 Oct: 513 commits on the pre-switch line (private-archive/master) + 54 made on the public master since; its 512 copies of older commits are not counted twice"
-      },
-      {
-        "id": "portal",
-        "name": "TVHA portal",
-        "path": "~/Downloads/Academy Website",
-        "branch": "master",
-        "commits": 210,
-        "first_commit_local": "2026-07-16",
-        "last_commit_local": "2026-10-08",
-        "distinct_commit_days_local": 37
+        "last_commit_local": "2026-11-19",
+        "distinct_commit_days_local": 35,
+        "note": "published 22 Oct: 513 commits on the pre-switch line (private-archive/master) + 179 made on the public master since; its 512 copies of older commits are not counted twice"
       },
       {
         "id": "helm",
         "name": "Helm",
         "path": "~/helm",
         "branch": "master",
-        "commits": 145,
+        "commits": 482,
         "first_commit_local": "2026-10-07",
-        "last_commit_local": "2026-10-22",
-        "distinct_commit_days_local": 14,
-        "note": "published 22 Oct: 144 commits on the pre-switch line (private-archive/wk/opensource-prep) + 1 made on the public master since; its 1 copies of older commits are not counted twice"
+        "last_commit_local": "2026-12-02",
+        "distinct_commit_days_local": 32,
+        "note": "published 22 Oct: 144 commits on the pre-switch line (private-archive/wk/opensource-prep) + 338 made on the public master since; its 1 copies of older commits are not counted twice"
+      },
+      {
+        "id": "portal",
+        "name": "TVHA portal",
+        "path": "~/Downloads/Academy Website",
+        "branch": "master",
+        "commits": 213,
+        "first_commit_local": "2026-07-16",
+        "last_commit_local": "2026-11-29",
+        "distinct_commit_days_local": 39
       },
       {
         "id": "portfolio-site",
         "name": "This site",
         "path": "~/portfolio-site",
         "branch": "main",
-        "commits": 137,
+        "commits": 170,
         "first_commit_local": "2026-09-16",
-        "last_commit_local": "2026-10-23",
-        "distinct_commit_days_local": 8
+        "last_commit_local": "2026-12-02",
+        "distinct_commit_days_local": 16
+      },
+      {
+        "id": "look-sync",
+        "name": "Look sync",
+        "path": "~/look-sync",
+        "branch": "main",
+        "commits": 78,
+        "first_commit_local": "2026-10-10",
+        "last_commit_local": "2026-12-01",
+        "distinct_commit_days_local": 18
       },
       {
         "id": "arkhe",
@@ -422,6 +465,16 @@
         "last_commit_local": "2026-10-21",
         "distinct_commit_days_local": 5,
         "note": "published 20 Oct: 28 commits on the pre-switch line (private-archive/master) + 1 made on the public master since; its 27 copies of older commits are not counted twice"
+      },
+      {
+        "id": "atlas-discord",
+        "name": "Atlas Discord bot",
+        "path": "~/atlas-discord",
+        "branch": "main",
+        "commits": 21,
+        "first_commit_local": "2026-10-02",
+        "last_commit_local": "2026-11-23",
+        "distinct_commit_days_local": 7
       },
       {
         "id": "claude-mods",
@@ -478,16 +531,6 @@
         "note": "published 20 Oct: 9 commits on the pre-switch line (private-archive/main) + 2 made on the public main since; its 1 copies of older commits are not counted twice"
       },
       {
-        "id": "look-sync",
-        "name": "Look sync",
-        "path": "~/look-sync",
-        "branch": "main",
-        "commits": 7,
-        "first_commit_local": "2026-10-10",
-        "last_commit_local": "2026-10-14",
-        "distinct_commit_days_local": 4
-      },
-      {
         "id": "volt",
         "name": "VOLT",
         "path": "~/Downloads/project",
@@ -499,6 +542,17 @@
         "note": "counted from 26 Oct: on 12 Oct its authorship was unconfirmed and it was left out; it is now published under Owen's own GitHub account. Its first commit is the 20 Sep backup snapshot; published 20 Oct: 6 commits on the pre-switch line (private-archive/main) + 1 made on the public main since; its 1 copies of older commits are not counted twice"
       },
       {
+        "id": "cloudtest",
+        "name": "cloudtest",
+        "path": "~/.claude/tools/cloudtest",
+        "branch": "main",
+        "commits": 6,
+        "first_commit_local": "2026-10-19",
+        "last_commit_local": "2026-11-19",
+        "distinct_commit_days_local": 4,
+        "note": "new since 12 Oct (built 14 Oct; git history starts 19 Oct); published 20 Oct: 3 commits on the pre-switch line (private-archive/main) + 3 made on the public main since; its 3 copies of older commits are not counted twice"
+      },
+      {
         "id": "atlas-design",
         "name": "Atlas design explorations",
         "path": "~/Downloads/atlas-design",
@@ -507,27 +561,6 @@
         "first_commit_local": "2026-09-20",
         "last_commit_local": "2026-10-04",
         "distinct_commit_days_local": 2
-      },
-      {
-        "id": "atlas-discord",
-        "name": "Atlas Discord bot",
-        "path": "~/atlas-discord",
-        "branch": "main",
-        "commits": 4,
-        "first_commit_local": "2026-10-02",
-        "last_commit_local": "2026-10-04",
-        "distinct_commit_days_local": 2
-      },
-      {
-        "id": "cloudtest",
-        "name": "cloudtest",
-        "path": "~/.claude/tools/cloudtest",
-        "branch": "main",
-        "commits": 3,
-        "first_commit_local": "2026-10-19",
-        "last_commit_local": "2026-10-20",
-        "distinct_commit_days_local": 2,
-        "note": "new since 12 Oct (built 14 Oct; git history starts 19 Oct); published 20 Oct: 3 commits on the pre-switch line (private-archive/main) + 0 made on the public main since; its 3 copies of older commits are not counted twice"
       },
       {
         "id": "robinhood-agent",

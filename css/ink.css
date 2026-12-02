@@ -804,6 +804,18 @@ p, li { text-wrap: pretty; }
   font-family: var(--mono); font-size: var(--t-micro); letter-spacing: .04em;
   color: var(--ink-low); line-height: 1.5;
 }
+/* "Updated <date>": one beside each part the weekly refresh rewrites,
+   rendered by tools/refresh/figures.js from the refresh record and never
+   typed by hand. The voice of the front page's tally note: mono, micro,
+   ink-low, on the night and on paper alike. Inline inside a meta line;
+   --block on its own line under a heading, a lead or a facts list. */
+.stamp {
+  font-family: var(--mono); font-size: var(--t-micro); font-style: normal; font-weight: 400;
+  letter-spacing: .05em; line-height: 1.5; text-transform: none;
+  color: var(--ink-low); white-space: nowrap;
+}
+.stamp--block { display: block; width: max-content; max-width: 100%; margin-top: var(--s-4); }
+h2 + .stamp--block, p + .stamp--block { margin-top: 0; }
 @media (max-width: 720px) {
   /* a thumb's worth on a phone: both links reach 44px tall */
   .get { gap: 4px 20px; }

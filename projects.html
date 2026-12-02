@@ -184,6 +184,8 @@
   font-variation-settings: "opsz" 96, "SOFT" 8, "WONK" 1;
   max-width: 18ch; margin-bottom: var(--s-6); scroll-margin-top: 86px;
 }
+/* the register's stamp rides just under its heading, and the air moves below it */
+.p-projects .reg-head + .stamp--block { margin: calc(var(--s-3) - var(--s-6)) 0 var(--s-6); }
 .p-projects .reg-rail {
   border-top: 1px solid var(--rule);
   padding-top: var(--s-4); margin-bottom: var(--s-6);
@@ -261,6 +263,7 @@
     <section class="band band--flush" aria-labelledby="h-all">
       <p class="eyebrow">01 — The register</p>
       <h2 class="reg-head" id="h-all">All twenty-nine projects</h2>
+      <time class="stamp stamp--block" data-stamp="projects" datetime="2026-12-02T12:01:00-08:00">Updated Dec 2, 2026</time>
 
       <div class="reg-rail" data-enter="fade" data-delay="90">
         <div class="reg-tools" id="reg-tools" role="group" aria-label="Filter by state">
@@ -275,15 +278,17 @@
       </div>
 
       <div id="register"></div>
+      <!-- the download row of every public repo below carries this stamp (projects.js clones it) -->
+      <template id="stamp-downloads"><time class="stamp" data-stamp="downloads" datetime="2026-11-20T22:39:34-08:00">Updated Nov 20, 2026</time></template>
       <p class="scene-note" id="reg-state" role="status"></p>
     </section>
 
     <footer class="colophon">
       <div>
         <h2>About these numbers</h2>
-        <p>Measured on 26 October 2026 from git history, file counts and the live sites, counting
-           commits through 25 October. Where a project has no git history, its dates come from its
-           files. The timeline under each name runs from March to the end of October; the tick is today.</p>
+        <p>Measured on <span data-fig="commits.measured">2 December 2026</span> from git history, file counts and the live sites, counting
+           commits through <span data-fig="commits.through">2 December</span>. Where a project has no git history, its dates come from its
+           files. The timeline under each name runs from March to the end of <span data-fig="timeline.endmonth">December</span>; the tick is today.</p>
       </div>
       <div>
         <h2>Where they run</h2>

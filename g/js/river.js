@@ -22,10 +22,12 @@
   /* ---- dates ------------------------------------------------ */
   var YEAR = 2026;
   var START = Date.UTC(YEAR, 2, 1);      // 1 Mar 2026
-  var END = Date.UTC(YEAR, 9, 26);       // 26 Oct 2026: the end of the measured window (commits through 25 Oct local; the last one bucketed is 24 Oct UTC)
-  var TODAY = Date.UTC(YEAR, 9, 26);     // 26 Oct 2026, the measurement date
+  /* END: the day after the last day the counts include; TODAY: the day they
+     were measured. Both written from the data by tools/refresh/figures.js. */
+  var END = /*fig:river.end.utc*/Date.UTC(2026, 11, 3);
+  var TODAY = /*fig:river.today.utc*/Date.UTC(2026, 11, 2);
   var DAY = 864e5;
-  var SPAN_DAYS = (END - START) / DAY;   // 239
+  var SPAN_DAYS = (END - START) / DAY;   // days in the window
 
   function dayIndex(s) {                 // 'YYYY-MM-DD' or 'MM-DD'
     var p = s.split('-').map(Number);

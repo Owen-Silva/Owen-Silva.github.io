@@ -175,6 +175,8 @@
 .p-about .ab-sec--wide { padding: var(--air-huge) 0; }
 .p-about .ab-sec--last { padding: var(--air-huge) 0 var(--air); }
 .p-about .ab-sec > h2 { max-width: 19ch; margin-bottom: var(--s-7); }
+/* the numbers' stamp rides just under its heading, and the air moves below it */
+.p-about .ab-sec > h2 + .stamp--block { margin: calc(var(--s-3) - var(--s-7)) 0 var(--s-7); }
 
 .p-about .ab-cols {
   display: grid;
@@ -251,6 +253,7 @@
   .p-about .ab-hero { height: clamp(520px, 86svh, 720px); }
   .p-about .ab-hero__foot .readout { min-height: 118px; }
   .p-about .ab-sec > h2 { max-width: none; margin-bottom: var(--s-6); }
+  .p-about .ab-sec > h2 + .stamp--block { margin: calc(var(--s-3) - var(--s-6)) 0 var(--s-6); }
   .p-about .ab-rounds li {
     grid-template-columns: minmax(0, 2.6rem) minmax(0, 1fr);
     row-gap: var(--s-3); align-items: start;
@@ -348,8 +351,8 @@
                a 50-node system map of Atlas&rsquo;s infrastructure. Zero npm dependencies; it streams
                updates over server-sent events.</p>
             <div class="get">
-              <a class="get__src" href="https://github.com/Owen-Silva/mission-control#install" rel="noopener" aria-label="Download Mission Control from GitHub">Download</a>
-              <span class="get__meta">Windows 10 or 11, Node 20+ · runs from a git clone · MIT</span>
+              <a class="get__src" href="https://github.com/Owen-Silva/mission-control#install" data-fig-href="{repo.mission.download}" rel="noopener" aria-label="Download Mission Control from GitHub">Download</a>
+              <span class="get__meta"><span data-fig="repo.mission.meta">Windows 10 or 11, Node 20+ · runs from a git clone · MIT</span> ·&nbsp;<time class="stamp" data-stamp="downloads" datetime="2026-11-20T22:39:34-08:00">Updated Nov 20, 2026</time></span>
             </div>
           </div>
           <div>
@@ -358,8 +361,8 @@
                spending ledger across all of them. Zero dependencies, 188 test checks against a mock
                server, and it imports Claude Code&rsquo;s sessions without double-counting.</p>
             <div class="get">
-              <a class="get__src" href="https://github.com/Owen-Silva/volt#install" rel="noopener" aria-label="Download VOLT from GitHub">Download</a>
-              <span class="get__meta">Windows, macOS or Linux, Node 18+ · runs from a git clone · MIT</span>
+              <a class="get__src" href="https://github.com/Owen-Silva/volt#install" data-fig-href="{repo.volt.download}" rel="noopener" aria-label="Download VOLT from GitHub">Download</a>
+              <span class="get__meta"><span data-fig="repo.volt.meta">Windows, macOS or Linux, Node 18+ · runs from a git clone · MIT</span> ·&nbsp;<time class="stamp" data-stamp="downloads" datetime="2026-11-20T22:39:34-08:00">Updated Nov 20, 2026</time></span>
             </div>
           </div>
         </div>
@@ -369,32 +372,33 @@
     <section class="ab-sec" aria-labelledby="h-num">
       <p class="eyebrow">02 — The numbers</p>
       <h2 id="h-num">How everything here was counted</h2>
+      <time class="stamp stamp--block" data-stamp="commits census" datetime="2026-12-02T12:01:00-08:00">Updated Dec 2, 2026</time>
       <div class="ab-cols">
         <div class="prose">
-          <p>Measured on <strong>26 October 2026</strong> from git history, file counts and the live
-             sites, counting commits through 25 October. Where a project has no git history, its dates
+          <p>Measured on <strong data-fig="commits.measured">2 December 2026</strong> from git history, file counts and the live
+             sites, counting commits through <span data-fig="commits.through">2 December</span>. Where a project has no git history, its dates
              come from its files.</p>
           <p>The commit river on the front page is built from the per-day commit counts of three
              repositories &mdash; Atlas, the academy portal and Quartz, my browser &mdash; bucketed by UTC
-             author date. Every dot in it is one commit; there are 3,612 of them, and nothing is
-             sampled or rounded to make the picture work. Across all 35 of my repositories, counted
-             the same way, there are 4,735.</p>
+             author date. Every dot in it is one commit; there are <span data-fig="commits.total">3,984</span> of them, and nothing is
+             sampled or rounded to make the picture work. Across all <span data-fig="commits.repos">35</span> of my repositories, counted
+             the same way, there are <span data-fig="commits.all">5,693</span>.</p>
           <p>Two different line-counting rules appear across the site and they do not reconcile, so they
-             are never shown side by side. The 1,075,938-line census counts <em>code lines</em>. The
+             are never shown side by side. The <span data-fig="census.lines">1,207,375</span>-line census counts <em>code lines</em>. The
              per-project figures in the write-ups come from <code>git ls-files | wc -l</code>, which
              counts every line in a different file set. Both are stated with the rule that produced them.</p>
         </div>
         <div class="ab-facing" data-enter="fade">
           <div>
             <h3>Commits</h3>
-            <p><code>git rev-list --count</code> on each repository&rsquo;s production branch: 2,738 for
-               Atlas, 210 for the portal, 664 for Quartz. Quartz, Mantle and Helm went public on 22 October
+            <p><code>git rev-list --count</code> on each repository&rsquo;s production branch: <span data-fig="commits.atlas">2,740</span> for
+               Atlas, <span data-fig="commits.portal">213</span> for the portal, <span data-fig="commits.browser">1,031</span> for Quartz. Quartz, Mantle and Helm went public on 22 October
                with fresh histories, so theirs count the old history and the new, each commit once.</p>
           </div>
           <div>
             <h3>Dates</h3>
-            <p><code>git log --date=short | sort -u</code> for the days work actually landed: 112 for
-               Atlas, 37 for the portal and 13 for Quartz, in local time.</p>
+            <p><code>git log --date=short | sort -u</code> for the days work actually landed: <span data-fig="days.atlas">115</span> for
+               Atlas, <span data-fig="days.portal">39</span> for the portal and <span data-fig="days.browser">45</span> for Quartz, in local time.</p>
           </div>
           <div>
             <h3>Shape</h3>
@@ -531,8 +535,8 @@
       </div>
       <div>
         <h2>Measured</h2>
-        <p>26 October 2026. 32 projects, 3 live on the public web, 9 tools used every week,
-           3,612 commits.</p>
+        <p><span data-fig="commits.measured">2 December 2026</span>. 32 projects, 3 live on the public web, 9 tools used every week,
+           <span data-fig="commits.total">3,984</span> commits.</p>
       </div>
     </footer>
 

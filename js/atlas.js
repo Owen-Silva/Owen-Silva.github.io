@@ -106,7 +106,7 @@
     }
 
     var W = 0, H = 0, dpr = 1, baseY = 0;
-    var D0 = di('03-28'), D1 = di('10-28');   // two days past the measurement date, as on 12 Oct
+    var D0 = di('03-28'), D1 = di(/*fig:atlas.axis.end*/'11-02');   // two days past the last measurement, or past Atlas's last commit (figures.js)
     function X(d) { return 16 + (d - D0) / (D1 - D0) * (W - 32); }
 
     function layout() {

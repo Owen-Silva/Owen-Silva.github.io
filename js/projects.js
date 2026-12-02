@@ -26,9 +26,19 @@
   var OWN_PAGE = { atlas: 'atlas.html', tvha: 'portal.html', browser: 'browser.html' };
 
   function di(s) { var p = s.split('-').map(Number); return (Date.UTC(2026, p[0] - 1, p[1]) - Date.UTC(2026, 2, 1)) / 864e5; }
-  /* the timeline runs 1 March to 31 October 2026; today comes from the data */
+  /* the timeline runs 1 March to the end of the month that holds the later of
+     today and the last day any span reaches; today comes from the data (the
+     fallback below is written by tools/refresh/figures.js, which names the
+     same month in the colophon by the same rule) */
   var TOTALD = (Date.UTC(2026, 10, 1) - Date.UTC(2026, 2, 1)) / 864e5;
-  var TODAY = '10-26';
+  var TODAY = /*fig:timeline.today*/'12-02';
+  function setAxis(data) {
+    var last = TODAY;
+    data.projects.forEach(function (p) {
+      (p.spans || []).forEach(function (s) { if (s[1] > last) last = s[1]; });
+    });
+    TOTALD = (Date.UTC(2026, +last.slice(0, 2), 1) - Date.UTC(2026, 2, 1)) / 864e5;
+  }
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function todayLabel(md) { var p = md.split('-').map(Number); return 'Today, ' + p[1] + ' ' + MON[p[0] - 1]; }
 
@@ -633,6 +643,13 @@
     src.setAttribute('aria-label', p.name + ' source on GitHub');
     var meta = document.createElement('span'); meta.className = 'get__meta';
     meta.textContent = [r.platform, r.runs, r.licence].concat(r.release ? [r.release] : []).join(' · ');
+    /* when the weekly refresh last read these links: the page's own stamp
+       (<template id="stamp-downloads">, written by tools/refresh/figures.js
+       from the refresh record; build-site.js fails if it is missing) */
+    var tpl = document.getElementById('stamp-downloads');
+    var stamp = tpl && tpl.content && tpl.content.querySelector('.stamp');
+    /* the dot holds on to the stamp (no-break space), so a wrapped line never ends on it */
+    if (stamp) { meta.appendChild(document.createTextNode(' · ')); meta.appendChild(stamp.cloneNode(true)); }
     g.appendChild(btn); g.appendChild(src); g.appendChild(meta);
     return g;
   }
@@ -668,7 +685,8 @@
 
     buildGroupChips(data.groups.filter(function (g) { return (byGroup[g.name] || []).length; }));
     wireFilters(host, rest.length);
-    state(rest.length + ' projects · ' + data.groups.length + ' groups · measured ' + data.tally.measured_on, false, 'count');
+    /* when it was measured is the register's own stamp, above it (figures.js) */
+    state(rest.length + ' projects · ' + data.groups.length + ' groups', false, 'count');
 
     // deep link from the front page
     if (location.hash && document.querySelector(location.hash)) {
@@ -755,6 +773,7 @@
 
     I.loadJSON('data/projects.json').then(function (data) {
       if (data.tally && /^\d\d-\d\d$/.test(data.tally.timeline_today)) TODAY = data.tally.timeline_today;
+      setAxis(data);
       buildRegister(data, host, state);
       if (document.getElementById('graph-pane')) techField(data);
     }).catch(function (e) {

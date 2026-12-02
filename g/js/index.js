@@ -317,17 +317,31 @@
      scale the axis prints once, above the first row. */
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function di(s) { var p = s.split('-').map(Number); return (Date.UTC(2026, p[0] - 1, p[1]) - Date.UTC(2026, 2, 1)) / 864e5; }
-  var TOTALD = (Date.UTC(2026, 10, 1) - Date.UTC(2026, 2, 1)) / 864e5;   // 1 Mar to 1 Nov: the October spans fit
+  /* 1 Mar to the 1st of the month after the later of the data's today and the
+     last day any span reaches (1 Nov while that is in October). The projects
+     page draws its timeline by the same rule. */
+  var TOTALD = (Date.UTC(2026, 10, 1) - Date.UTC(2026, 2, 1)) / 864e5;
+  var AXIS_END = 11;                     /* the month the axis ends on, 1-12 */
+  function setAxis(data) {
+    var last = (data.tally && /^\d\d-\d\d$/.test(data.tally.timeline_today)) ? data.tally.timeline_today : '10-26';
+    data.projects.forEach(function (p) {
+      (p.spans || []).forEach(function (s) { if (s[1] > last) last = s[1]; });
+    });
+    AXIS_END = +last.slice(0, 2) + 1;
+    TOTALD = (Date.UTC(2026, AXIS_END - 1, 1) - Date.UTC(2026, 2, 1)) / 864e5;
+  }
   function atPct(md) { return (di(md) / TOTALD * 100).toFixed(2); }
 
-  /* the one scale, printed once: the same Mar 1 -> Nov 1 span every rule
-     below is measured against. Months only — it labels the drawing, it
-     does not add a fact. */
+  /* the one scale, printed once: the same span every rule below is measured
+     against, a month name every two months. Months only — it labels the
+     drawing, it does not add a fact. */
   function buildAxis() {
     var ax = document.getElementById('reg-axis');
     if (!ax) return;
     ax.innerHTML = '';
-    ['03-01', '05-01', '07-01', '09-01'].forEach(function (md) {
+    var ticks = [];
+    for (var m = 3; m < AXIS_END; m += 2) ticks.push((m < 10 ? '0' : '') + m + '-01');
+    ticks.forEach(function (md) {
       var t = document.createElement('span');
       t.style.left = atPct(md) + '%';
       t.textContent = MON[+md.slice(0, 2) - 1];
@@ -344,6 +358,7 @@
     var host = document.getElementById('register');
     if (!host) return;
     host.innerHTML = '';
+    setAxis(data);
     buildAxis();
     var byGroup = {};
     data.projects.forEach(function (p) { (byGroup[p.group] = byGroup[p.group] || []).push(p); });

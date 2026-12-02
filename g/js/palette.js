@@ -19,7 +19,7 @@
     { t: 'About', s: 'how I work and how this was measured', h: 'about.html' }
   ];
   var SCENES = [
-    { t: 'The commit river', s: '3,612 commits, one per mark', h: 'index.html#hero' },
+    { t: 'The commit river', s: /*fig:js.commits.total*/'3,984' + ' commits, one per mark', h: 'index.html#hero' },
     { t: 'Life of a scheduled task', s: 'seven stages, scrubbable', h: 'atlas.html#h-life' },
     { t: 'The Atlas system map', s: '50 parts, 61 links', h: 'atlas.html#h-map' },
     { t: 'The phone pipeline', s: 'five stages, ~1 ms a frame', h: 'browser.html#h-pipe' },
