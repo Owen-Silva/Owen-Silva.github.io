@@ -12,10 +12,11 @@
     "refresh_note_1023": "Refreshed 23 Oct 2026 (lane pf-data): nine projects are public on GitHub (github.com/Owen-Silva, checked with gh). Each public entry carries a repo object (name, url, download = the README Download/Install anchor, licence, release or null, platform from the README Requirements, runs). No installer exists for any of them. New entry cloudtest (built 14 Oct per Owen; its public repo history starts 19-20 Oct). project_count, tally.projects_since_march_2026 and the Tools I use group count follow; tally.timeline_today moved to 10-23, the day of this update. Commit and line counts untouched.",
     "refresh_note_1026": "Refreshed 26 Oct 2026 (lane pf-refresh): tally commit figures from the recounted commits.json (cutoff 2026-10-26T00:00-07:00), measured_on 26 October 2026, timeline_today 10-26. Atlas (production through 14 Oct, v1.3.1.2, 14 public releases), Quartz, Mantle and Helm: when, spans and facts follow their commit days through 25 Oct (Atlas spans from branch next, as on 12 Oct); Quartz Code recounted with the 12 Oct wc rule (workspace/1026/quartz-wc.js) and its Features figure dated to the 12 Oct README. Other entries’ spans and when lines were not revisited; the 567 Mantle and 145 Helm commits are in commits.json all_repos, not here.",
     "refresh_note_1027": "Updated 27 Oct 2026 (lane pf-remove-ra): two Side projects entries removed at Owen’s request (a collaborator’s repositories; see corrections_applied). project_count and tally.projects_since_march_2026 34 to 32, the Side projects group 8 to 6. No other entry changed; the timeline axis is unchanged (both started 29 Apr, inside the Atlas span).",
-    "refresh_note_weekly": "Weekly refresh 2026-12-02 (tools/refresh/gather.js, section projects, commits before 2026-12-02T12:01:00-08:00): timeline_today 12-02; Atlas, Quartz, Mantle and Helm when / spans / facts and the cloudtest spans follow their commit days (a day joins the last span when at most 3 days lie between); Quartz Code recounted with the 12 Oct wc rule on its published line. Other entries' when and spans are set by hand and were not changed."
+    "refresh_note_weekly": "Weekly refresh 2026-12-02 (tools/refresh/gather.js, section projects, commits before 2026-12-02T12:01:00-08:00): timeline_today 12-02; Atlas, Quartz, Mantle and Helm when / spans / facts and the cloudtest spans follow their commit days (a day joins the last span when at most 3 days lie between); Quartz Code recounted with the 12 Oct wc rule on its published line. Other entries' when and spans are set by hand and were not changed.",
+    "refresh_note_1210": "Updated 10 Dec 2026 (lane pf-colony): new Side projects entry colony (Project Colony), added at Owen's request with wording he approved. No repo object (no download row) and no commit figures; it is not in commits.json. Its spans (12-05 to 12-10) and when (5–10 Dec 2026) are its commit days, read from the repo on 10 Dec. project_count and tally.projects_since_march_2026 32 to 33, the Side projects group 6 to 7. No other entry changed."
   },
   "tally": {
-    "projects_since_march_2026": 32,
+    "projects_since_march_2026": 33,
     "live_on_the_public_web": 3,
     "tools_used_every_week": 9,
     "commits_across_atlas_portal_browser": 3984,
@@ -42,7 +43,7 @@
     },
     {
       "name": "Side projects",
-      "count": 6
+      "count": 7
     },
     {
       "name": "Tools I use",
@@ -57,7 +58,7 @@
       "count": 2
     }
   ],
-  "project_count": 32,
+  "project_count": 33,
   "corrections_applied": [
     {
       "id": "browser",
@@ -823,6 +824,36 @@
       ],
       "links": [
         "https://owen-silva.github.io"
+      ]
+    },
+    {
+      "id": "colony",
+      "name": "Project Colony",
+      "group": "Side projects",
+      "state": "run",
+      "state_meaning": "running now",
+      "label": "In development",
+      "spans": [
+        [
+          "12-05",
+          "12-10"
+        ]
+      ],
+      "ongoing": true,
+      "featured": false,
+      "note": "A chill colony-builder game I'm making in Godot",
+      "when": "5–10 Dec 2026",
+      "what": "A top-down 2D pixel-art colony builder for Windows and Mac, in Godot 4. The plan: land on an untamed planet with a few colonists, survive, build and grow into a civilization, setting things up and automating them so you can watch it run.",
+      "detail": [
+        "Latest release v0.1.10: multiplayer in early testing, with a server for friends to join coming next; daily world backups of the last 7 in-game days.",
+        "Every planet is different; the long-term goal runs from a camp to a space empire."
+      ],
+      "stack": [
+        "Godot 4",
+        "GDScript"
+      ],
+      "links": [
+        "https://projectcolony.atlasstudio.software"
       ]
     },
     {
