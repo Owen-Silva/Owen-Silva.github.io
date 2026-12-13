@@ -7,18 +7,19 @@
     "baseline_measured": "2026-09-13",
     "correction_count": 14,
     "refreshed": "2026-10-12",
-    "refresh_note": "Refreshed 12 Oct 2026 (lane projects): 11 new entries from their repos (git log/README, read-only, cutoff 2026-10-12T00:00-07:00, --all), Owen's memory notes, file dates for mesh-test and scratch-games (no git); spans/when updated for atlas (branch next: main has no commits after 9 Sep), browser (renamed Quartz), tvha, notebooks (lesson count from the class files: <article class=\"lesson\"> and <section> tags), slides. commits_* tally keys untouched (numbers lane).",
+    "refresh_note": "Refreshed 12 Oct 2026 (lane projects): 11 new entries from their repos (git log/README, read-only, cutoff 2026-10-12T00:00-07:00, --all), Owen's memory notes, file dates for mesh-test and scratch-games (no git); spans/when updated for atlas (branch next: main has no commits after 9 Sep), browser (renamed Quartz), tvha. commits_* tally keys untouched (numbers lane).",
     "refresh_note_front": "Refreshed 12 Oct 2026 (lane front): tally.commits_across_atlas_portal_browser set from commits.json (3,176; the 16 Sep 2,986 kept as commits_across_atlas_portal_browser_16_sep), commits_all_repos added from commits.json all_repos; the facts blocks of atlas, browser and tvha copied from the refreshed atlas.html, browser.html and portal.html (Built, Commits, Releases, Code, Features, Shape). No other entry carries a commit figure.",
     "refresh_note_1023": "Refreshed 23 Oct 2026 (lane pf-data): nine projects are public on GitHub (github.com/Owen-Silva, checked with gh). Each public entry carries a repo object (name, url, download = the README Download/Install anchor, licence, release or null, platform from the README Requirements, runs). No installer exists for any of them. New entry cloudtest (built 14 Oct per Owen; its public repo history starts 19-20 Oct). project_count, tally.projects_since_march_2026 and the Tools I use group count follow; tally.timeline_today moved to 10-23, the day of this update. Commit and line counts untouched.",
     "refresh_note_1026": "Refreshed 26 Oct 2026 (lane pf-refresh): tally commit figures from the recounted commits.json (cutoff 2026-10-26T00:00-07:00), measured_on 26 October 2026, timeline_today 10-26. Atlas (production through 14 Oct, v1.3.1.2, 14 public releases), Quartz, Mantle and Helm: when, spans and facts follow their commit days through 25 Oct (Atlas spans from branch next, as on 12 Oct); Quartz Code recounted with the 12 Oct wc rule (workspace/1026/quartz-wc.js) and its Features figure dated to the 12 Oct README. Other entries’ spans and when lines were not revisited; the 567 Mantle and 145 Helm commits are in commits.json all_repos, not here.",
     "refresh_note_1027": "Updated 27 Oct 2026 (lane pf-remove-ra): two Side projects entries removed at Owen’s request (a collaborator’s repositories; see corrections_applied). project_count and tally.projects_since_march_2026 34 to 32, the Side projects group 8 to 6. No other entry changed; the timeline axis is unchanged (both started 29 Apr, inside the Atlas span).",
     "refresh_note_weekly": "Weekly refresh 2026-12-02 (tools/refresh/gather.js, section projects, commits before 2026-12-02T12:01:00-08:00): timeline_today 12-02; Atlas, Quartz, Mantle and Helm when / spans / facts and the cloudtest spans follow their commit days (a day joins the last span when at most 3 days lie between); Quartz Code recounted with the 12 Oct wc rule on its published line. Other entries' when and spans are set by hand and were not changed.",
-    "refresh_note_1210": "Updated 10 Dec 2026 (lane pf-colony): new Side projects entry colony (Project Colony), added at Owen's request with wording he approved. No repo object (no download row) and no commit figures; it is not in commits.json. Its spans (12-05 to 12-10) and when (5–10 Dec 2026) are its commit days, read from the repo on 10 Dec. project_count and tally.projects_since_march_2026 32 to 33, the Side projects group 6 to 7. No other entry changed."
+    "refresh_note_1210": "Updated 10 Dec 2026 (lane pf-colony): new Side projects entry colony (Project Colony), added at Owen's request with wording he approved. No repo object (no download row) and no commit figures; it is not in commits.json. Its spans (12-05 to 12-10) and when (5–10 Dec 2026) are its commit days, read from the repo on 10 Dec. project_count and tally.projects_since_march_2026 32 to 33, the Side projects group 6 to 7. No other entry changed.",
+    "refresh_note_1212": "Updated 12 Dec 2026 (lane pf-remove): one group and its two entries removed at Owen's request, with the one correction that belonged to them. project_count and tally.projects_since_march_2026 33 to 31; tally.tools_used_every_week 9 to 7 (both were counted as weekly tools). Spotify's what and one detail reworded, one Quartz detail dropped. The census figures are unchanged (one of the two repos stays in its unnamed remainder)."
   },
   "tally": {
-    "projects_since_march_2026": 33,
+    "projects_since_march_2026": 31,
     "live_on_the_public_web": 3,
-    "tools_used_every_week": 9,
+    "tools_used_every_week": 7,
     "commits_across_atlas_portal_browser": 3984,
     "commits_as_written_in_source": 2978,
     "commits_correction_note": "2 Dec 2026, from _data/commits.json: Atlas 2,740 (origin/master, the production branch, as it stands locally) + portal 213 + Quartz 1,031 = 3,984, authored through 2 Dec 12:01 local. Quartz counts its pre-publication history plus its public commits since 22 Oct (commits.json _source.notes). History: 20 Nov, 2,740 + 211 + 807 = 3,758; 26 Oct, 2,738 + 210 + 664 = 3,612; 12 Oct, 2,720 + 210 + 246 = 3,176; 16 Sep, 2,636 + 188 + 162 = 2,986 (CONTENT-UPDATE §6); the 13 Sep source file said 2,978.",
@@ -26,10 +27,10 @@
     "timeline_today": "12-02",
     "timeline_today_in_source": "09-13",
     "live_on_the_public_web_basis": "atlas (try-atlas.app), tvha (the portal, portal.tvhockeyacademy.com), portfolio (owen-silva.github.io). Arkhe is link-only and unverified, so it is not counted. The academy’s public landing page (tvhockeyacademy.com) is not Owen’s work and was removed on 14 Oct 2026.",
-    "tools_used_every_week_basis": "stockcoach (weekly scan report 10 Oct), volt (session import files written 12 Oct), spotify (bridge listening 12 Oct), browser/Quartz (Quartz.exe running 12 Oct), slides (lesson captures dated 10-12 Oct), notebooks (class files edited 11 Oct), mantle (sidecar running 12 Oct), helm (Helm.exe running 12 Oct), mods (load in every Claude Code session via settings). News Shadow runs daily but is a paper test, not a tool, so it is not counted.",
+    "tools_used_every_week_basis": "stockcoach (weekly scan report 10 Oct), volt (session import files written 12 Oct), spotify (bridge listening 12 Oct), browser/Quartz (Quartz.exe running 12 Oct), mantle (sidecar running 12 Oct), helm (Helm.exe running 12 Oct), mods (load in every Claude Code session via settings). News Shadow runs daily but is a paper test, not a tool, so it is not counted.",
     "commits_across_atlas_portal_browser_16_sep": 2986,
-    "commits_all_repos": 5693,
-    "commits_all_repos_count": 35,
+    "commits_all_repos": 5692,
+    "commits_all_repos_count": 34,
     "commits_all_repos_note": "commits.json all_repos: every git repo of my own work, default branch (Atlas on origin/master; the repos published 20-23 Oct counted across their old and new histories), through 2 Dec 12:01 local."
   },
   "groups": [
@@ -52,13 +53,9 @@
     {
       "name": "Hockey",
       "count": 1
-    },
-    {
-      "name": "School",
-      "count": 2
     }
   ],
-  "project_count": 33,
+  "project_count": 31,
   "corrections_applied": [
     {
       "id": "browser",
@@ -150,13 +147,6 @@
       "from": null,
       "to": "On-ice work: what each skater should be drilling, released to staff first.",
       "why": "CONTENT-UPDATE §3: shipped admin-only on 16 Sep. Do NOT describe it as something families see."
-    },
-    {
-      "id": "notebooks",
-      "field": "detail[0]",
-      "from": "5 classes, 16 lessons and 131 sections so far.",
-      "to": "5 classes, 15 lessons and 131 sections so far.",
-      "why": "CONTENT-UPDATE §4: the <h2> rule counts 15 lessons (5+4+2+3+1). 131 sections reproduces exactly."
     },
     {
       "id": "small-tools",
@@ -981,9 +971,9 @@
       "featured": false,
       "note": "Pauses music when a video starts talking",
       "when": "9–12 Sep 2026",
-      "what": "Spotify pauses by itself when a YouTube video or a school lesson starts talking, resumes afterwards, and turns ads down to a whisper.",
+      "what": "Spotify pauses by itself when a video starts talking, resumes afterwards, and turns ads down to a whisper.",
       "detail": [
-        "The lesson app misreports whether it’s playing, so the tool listens to the app’s real audio level instead.",
+        "One video app misreports whether it’s playing, so the tool listens to the app’s real audio level instead.",
         "The time to decide to pause fell from 8.4 s to 114 ms.",
         "During ads it moves Spotify’s own volume slider through UI Automation, then puts it back."
       ],
@@ -1032,7 +1022,7 @@
       "featured": true,
       "note": "My own everyday browser, now called Quartz. The first version took 6 days.",
       "when": "10 Sep – 2 Dec 2026, first version in 6 days",
-      "what": "Claude coding sessions, Windows programs like Paint and Discord, and my Android phone all open as tabs beside ordinary web pages, in a browser I wrote.",
+      "what": "Claude coding sessions, Windows programs like Paint and Discord, and my Android phone all open as tabs beside ordinary web pages, in a browser I built.",
       "detail": [],
       "stack": [
         "Electron",
@@ -1056,7 +1046,6 @@
         "Claude tabs: a real Claude Code session in each tab, with its own folder, resume, and a pulse when it needs me.",
         "App tabs: real Windows programs hosted inside a tab, opened from a dock or by typing in the address bar.",
         "Phone workspace: mirrors and fully controls my Android phone. The mouse acts as touch, and the clipboard works both ways.",
-        "Workspaces: the School workspace opens the right section of my class notes for the question on screen.",
         "New tab page: clock, live CPU, memory, disk and network readouts, a process list and a Markets tile.",
         "Ad blocking, reader view, split view, a command palette, tab sleep and picture-in-picture.",
         "Phone sound plays on the computer, the phone or both, chosen from the phone rail."
@@ -1363,64 +1352,6 @@
         "A maintainer console that logs failed sign-ins, dead reset links and server errors."
       ],
       "admin_only_note": "On-Ice Work shipped admin-only on 16 Sep 2026. Parent and student views exist in the release but families are not switched on."
-    },
-    {
-      "id": "slides",
-      "name": "Lesson slide recorder",
-      "group": "School",
-      "state": "run",
-      "state_meaning": "running now",
-      "label": "In use",
-      "spans": [
-        [
-          "09-09",
-          "09-10"
-        ]
-      ],
-      "ongoing": true,
-      "featured": false,
-      "note": "Keeps only frames where the slide changed",
-      "when": "Built 9–10 Sep, in use since",
-      "what": "A Windows recorder that keeps only the frames where a lesson video’s slide actually changed.",
-      "detail": [
-        "Keeps capturing even when the video window is covered by other windows.",
-        "Tiny 24×24 grayscale fingerprints skip transitions, animated backgrounds and ticking timers.",
-        "It now records two things at once, the slide and the caption band, started and stopped together."
-      ],
-      "stack": [
-        "PowerShell with inline C#"
-      ],
-      "links": []
-    },
-    {
-      "id": "notebooks",
-      "name": "Class notebooks",
-      "group": "School",
-      "state": "run",
-      "state_meaning": "running now",
-      "label": "In use",
-      "spans": [
-        [
-          "09-10",
-          "09-11"
-        ]
-      ],
-      "ongoing": true,
-      "featured": false,
-      "note": "One web notebook per class",
-      "when": "Built 10–11 Sep, lessons added through 11 Oct",
-      "what": "One web notebook per class, built from lesson recordings, that fills in what the slides leave out.",
-      "detail": [
-        "6 classes, 90 lessons and 794 sections so far.",
-        "Every quote is labelled as coming from the slide or the captions.",
-        "Practice questions link to the right section instead of giving away the answer.",
-        "A text-reading step pulls the words off each recorded slide and caption, so a lesson is written from what was really shown and said."
-      ],
-      "stack": [
-        "HTML",
-        "CSS"
-      ],
-      "links": []
     }
   ]
 }

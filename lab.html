@@ -211,7 +211,6 @@ html:has(> body.lab) { scroll-padding-top: calc(var(--nav-h, 56px) + 22px); }
 <script defer src="js/palette.js"></script>
 <script defer src="js/wash.js"></script>
 <script defer src="js/page.js"></script>
-<script defer src="js/tools.js"></script>
 <script defer src="js/lab.js"></script>
 </head>
 <body class="ink-ground lab">
@@ -239,52 +238,18 @@ html:has(> body.lab) { scroll-padding-top: calc(var(--nav-h, 56px) + 22px); }
     <div class="band-hero__text">
       <p class="eyebrow">Exhibits &middot; where the work runs</p>
       <h1 id="h-title"><span>The </span><span>lab</span></h1>
-      <p class="lede">Nothing here is a video or a mock-up. The slide detector runs live in the
-        page, and the game and the seven Atlas design studies load when you ask for them.</p>
+      <p class="lede">Nothing here is a video or a mock-up. The game and the seven Atlas design
+        studies load when you ask for them.</p>
     </div>
 
     <p class="scene-note" id="lab-state" role="status"></p>
-  </section>
-
-  <section class="band exhibit lab-fp" id="exhibit-slides" aria-labelledby="h-fp">
-    <div class="wrap">
-      <div class="band__head" data-enter="rise">
-        <p class="eyebrow">01 — Running here</p>
-        <h2 class="ink-in" id="h-fp">Keeping only the frames where the slide changed</h2>
-        <p>The lesson recorder keeps a frame only when the slide really changed, by reducing every frame
-           to a 24 × 24 grayscale fingerprint and comparing it with the last frame it kept. The sequence
-           below is drawn live in this page, with a clock that ticks on every frame and a background that
-           drifts &mdash; so you can watch the detector refuse to be fooled by either.</p>
-      </div>
-      <div class="tool">
-        <div>
-          <div class="fp-grid">
-            <div class="fp-cell">
-              <h3>The frame</h3>
-              <canvas id="fp-frame" width="300" height="180"></canvas>
-            </div>
-            <div class="fp-cell">
-              <h3>Its 24 × 24 fingerprint</h3>
-              <canvas id="fp-print" class="pix" width="24" height="24"></canvas>
-            </div>
-          </div>
-          <p style="margin:0"><button class="btn fp-run" type="button" id="fp-run">Run the sequence</button></p>
-          <div class="readout" id="fp-read" role="status" aria-live="polite"></div>
-        </div>
-        <div>
-          <h3 class="fp-log-h">Every frame, and what was decided</h3>
-          <ul class="fp-log" id="fp-log"></ul>
-          <p class="cap">Mean absolute difference between fingerprints. <b>Measured here: drift and the clock stay under 0.2, a slide change scores about 4 to 5, so the cut is 1.5.</b></p>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- ============ the game ============ -->
   <section class="band band--flush exhibit" id="exhibit-game" aria-labelledby="h-game">
     <div class="wrap">
       <div class="band__head" data-enter="rise">
-        <p class="eyebrow">02 — Playable</p>
+        <p class="eyebrow">01 — Playable</p>
         <h2 class="ink-in" id="h-game">Star Wars: Strategic Battle</h2>
         <p>A browser strategy game where you deploy Rebel or Imperial ships against an AI opponent.
            X-wings, B-wings, TIE fighters and Star Destroyers, with an upgrade system and a canvas
@@ -341,7 +306,7 @@ html:has(> body.lab) { scroll-padding-top: calc(var(--nav-h, 56px) + 22px); }
   <section class="band exhibit" id="exhibit-studies" aria-labelledby="h-studies">
     <div class="wrap">
       <div class="band__head" data-enter="rise">
-        <p class="eyebrow">03 — Seven directions, one product</p>
+        <p class="eyebrow">02 — Seven directions, one product</p>
         <h2 class="ink-in" id="h-studies">The Atlas design studies</h2>
         <p>Seven competing visual directions for Atlas, each built as a standalone page and judged by
            measuring scripts rather than by eye. 63 dependency-free scripts checked contrast,
@@ -373,7 +338,7 @@ html:has(> body.lab) { scroll-padding-top: calc(var(--nav-h, 56px) + 22px); }
   <section class="band exhibit" aria-labelledby="h-plates">
     <div class="wrap">
       <div class="band__head" data-enter="rise">
-        <p class="eyebrow">04 — Plates</p>
+        <p class="eyebrow">03 — Plates</p>
         <h2 class="ink-in" id="h-plates">Two things Atlas sends</h2>
         <p>The card the product shows when someone shares it, and one of the emails it writes about
            its own work.</p>
@@ -427,7 +392,7 @@ html:has(> body.lab) { scroll-padding-top: calc(var(--nav-h, 56px) + 22px); }
       </div>
       <div>
         <h2>Next</h2>
-        <p><a href="projects.html">All thirty other projects</a> &middot;
+        <p><a href="projects.html">All twenty-eight other projects</a> &middot;
            <a href="about.html">How I work</a></p>
       </div>
     </footer>
